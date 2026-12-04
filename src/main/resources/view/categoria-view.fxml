@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='UTF-8'?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing='12' xmlns='http://javafx.com/javafx/17' xmlns:fx='http://javafx.com/fxml/1'
+      fx:controller='org.nacionaltripas.controller.CategoriaController'>
+    <padding>
+        <Insets top='20' right='20' bottom='20' left='20'/>
+    </padding>
+
+    <Label text='Categorias de produtos' style='-fx-font-size: 20px; -fx-font-weight: bold;'/>
+
+    <HBox spacing='10' alignment='CENTER_LEFT'>
+        <Label text='Nome:'/>
+        <TextField fx:id='txtNome' promptText='Ex.: Tripa, Faca, Condimento' prefWidth='320'/>
+        <Button text='Salvar' onAction='#salvar'/>
+        <Button text='Novo' onAction='#novo'/>
+        <Button text='Excluir' onAction='#excluir'/>
+    </HBox>
+
+    <TableView fx:id='tabela' VBox.vgrow='ALWAYS'>
+        <columns>
+            <TableColumn fx:id='colNome' text='Categoria'/>
+        </columns>
+        <columnResizePolicy>
+            <TableView fx:constant='CONSTRAINED_RESIZE_POLICY'/>
+        </columnResizePolicy>
+    </TableView>
+</VBox>

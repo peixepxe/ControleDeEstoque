@@ -1,0 +1,62 @@
+<?xml version='1.0' encoding='UTF-8'?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing='12' xmlns='http://javafx.com/javafx/17' xmlns:fx='http://javafx.com/fxml/1'
+      fx:controller='org.nacionaltripas.controller.FornecedorController'>
+    <padding>
+        <Insets top='20' right='20' bottom='20' left='20'/>
+    </padding>
+
+    <Label text='Fornecedores' style='-fx-font-size: 20px; -fx-font-weight: bold;'/>
+
+    <GridPane hgap='12' vgap='10'>
+        <columnConstraints>
+            <ColumnConstraints minWidth='100'/>
+            <ColumnConstraints hgrow='ALWAYS'/>
+            <ColumnConstraints minWidth='100'/>
+            <ColumnConstraints hgrow='ALWAYS'/>
+        </columnConstraints>
+
+        <Label text='Razão social:' GridPane.columnIndex='0' GridPane.rowIndex='0'/>
+        <TextField fx:id='txtRazaoSocial' GridPane.columnIndex='1' GridPane.rowIndex='0'/>
+        <Label text='CNPJ:' GridPane.columnIndex='2' GridPane.rowIndex='0'/>
+        <TextField fx:id='txtCnpj' promptText='00.000.000/0000-00' GridPane.columnIndex='3' GridPane.rowIndex='0'/>
+
+        <Label text='Telefone:' GridPane.columnIndex='0' GridPane.rowIndex='1'/>
+        <TextField fx:id='txtTelefone' promptText='(62) 99999-9999' GridPane.columnIndex='1' GridPane.rowIndex='1'/>
+        <Label text='E-mail:' GridPane.columnIndex='2' GridPane.rowIndex='1'/>
+        <TextField fx:id='txtEmail' GridPane.columnIndex='3' GridPane.rowIndex='1'/>
+
+        <Label text='Cidade:' GridPane.columnIndex='0' GridPane.rowIndex='2'/>
+        <TextField fx:id='txtCidade' GridPane.columnIndex='1' GridPane.rowIndex='2'/>
+        <Label text='UF:' GridPane.columnIndex='2' GridPane.rowIndex='2'/>
+        <TextField fx:id='txtEstado' promptText='GO' maxWidth='60' GridPane.columnIndex='3' GridPane.rowIndex='2'/>
+    </GridPane>
+
+    <HBox spacing='10'>
+        <Button text='Salvar' onAction='#salvar'/>
+        <Button text='Novo' onAction='#novo'/>
+        <Button text='Excluir' onAction='#excluir'/>
+    </HBox>
+
+    <HBox spacing='10' alignment='CENTER_LEFT'>
+        <Label text='Buscar:'/>
+        <TextField fx:id='txtBusca' promptText='Razão social, CNPJ ou cidade' prefWidth='340'/>
+    </HBox>
+
+    <TableView fx:id='tabela' VBox.vgrow='ALWAYS'>
+        <columns>
+            <TableColumn fx:id='colRazaoSocial' text='Razão social'/>
+            <TableColumn fx:id='colCnpj' text='CNPJ'/>
+            <TableColumn fx:id='colTelefone' text='Telefone'/>
+            <TableColumn fx:id='colEmail' text='E-mail'/>
+            <TableColumn fx:id='colCidade' text='Cidade/UF'/>
+        </columns>
+        <columnResizePolicy>
+            <TableView fx:constant='CONSTRAINED_RESIZE_POLICY'/>
+        </columnResizePolicy>
+    </TableView>
+</VBox>

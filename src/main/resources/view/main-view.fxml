@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='UTF-8'?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane fx:id='raiz' xmlns='http://javafx.com/javafx/17' xmlns:fx='http://javafx.com/fxml/1'
+            fx:controller='org.nacionaltripas.controller.MainController'>
+    <top>
+        <VBox style='-fx-background-color: #7a1f2b;'>
+            <padding>
+                <Insets top='14' right='20' bottom='14' left='20'/>
+            </padding>
+            <Label text='Nacional Tripas' style='-fx-text-fill: white; -fx-font-size: 22px; -fx-font-weight: bold;'/>
+            <Label text='Controle de Estoque' style='-fx-text-fill: #f3d9dc;'/>
+        </VBox>
+    </top>
+    <left>
+        <VBox spacing='8' prefWidth='200' style='-fx-background-color: #f1ecec;'>
+            <padding>
+                <Insets top='14' right='14' bottom='14' left='14'/>
+            </padding>
+            <Button text='Produtos' maxWidth='Infinity' onAction='#abrirProdutos'/>
+            <Button text='Movimentações' maxWidth='Infinity' onAction='#abrirMovimentacoes'/>
+            <Button text='Categorias' maxWidth='Infinity' onAction='#abrirCategorias'/>
+            <Button text='Fornecedores' maxWidth='Infinity' onAction='#abrirFornecedores'/>
+            <Button text='Relatórios' maxWidth='Infinity' onAction='#abrirRelatorios'/>
+            <Region VBox.vgrow='ALWAYS'/>
+            <Button text='Fazer backup' maxWidth='Infinity' onAction='#fazerBackup'/>
+        </VBox>
+    </left>
+</BorderPane>

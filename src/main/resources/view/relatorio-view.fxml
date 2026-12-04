@@ -1,0 +1,71 @@
+<?xml version='1.0' encoding='UTF-8'?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane fitToWidth='true' xmlns='http://javafx.com/javafx/17' xmlns:fx='http://javafx.com/fxml/1'
+            fx:controller='org.nacionaltripas.controller.RelatorioController'>
+    <VBox spacing='16'>
+        <padding>
+            <Insets top='20' right='20' bottom='20' left='20'/>
+        </padding>
+
+        <HBox spacing='14' alignment='CENTER_LEFT'>
+            <Label text='Relatórios de estoque' style='-fx-font-size: 20px; -fx-font-weight: bold;'/>
+            <Region HBox.hgrow='ALWAYS'/>
+            <Label text='Valor total em estoque:' style='-fx-font-size: 14px;'/>
+            <Label fx:id='lblValorTotal' text='R$ 0,00'
+                   style='-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #7a1f2b;'/>
+            <Button text='Atualizar' onAction='#atualizarTudo'/>
+        </HBox>
+
+        <VBox spacing='6'>
+            <Label text='Estoque abaixo do mínimo' style='-fx-font-size: 15px; -fx-font-weight: bold;'/>
+            <TableView fx:id='tblEstoqueBaixo' prefHeight='160'>
+                <columns>
+                    <TableColumn fx:id='colBaixoCodigo' text='Código' prefWidth='100'/>
+                    <TableColumn fx:id='colBaixoNome' text='Produto' prefWidth='280'/>
+                    <TableColumn fx:id='colBaixoAtual' text='Atual' prefWidth='80'/>
+                    <TableColumn fx:id='colBaixoMinimo' text='Mínimo' prefWidth='80'/>
+                    <TableColumn fx:id='colBaixoUnidade' text='Un.' prefWidth='70'/>
+                </columns>
+                <columnResizePolicy>
+                    <TableView fx:constant='CONSTRAINED_RESIZE_POLICY'/>
+                </columnResizePolicy>
+            </TableView>
+        </VBox>
+
+        <VBox spacing='6'>
+            <HBox spacing='10' alignment='CENTER_LEFT'>
+                <Label text='Perecíveis vencidos ou vencendo nos próximos (dias):'
+                       style='-fx-font-size: 15px; -fx-font-weight: bold;'/>
+                <Spinner fx:id='spnDiasValidade' prefWidth='90'/>
+            </HBox>
+            <TableView fx:id='tblValidade' prefHeight='170'>
+                <columns>
+                    <TableColumn fx:id='colValCodigo' text='Código' prefWidth='100'/>
+                    <TableColumn fx:id='colValNome' text='Produto' prefWidth='250'/>
+                    <TableColumn fx:id='colValEstoque' text='Estoque' prefWidth='80'/>
+                    <TableColumn fx:id='colValSituacao' text='Situação da validade' prefWidth='220'/>
+                </columns>
+                <columnResizePolicy>
+                    <TableView fx:constant='CONSTRAINED_RESIZE_POLICY'/>
+                </columnResizePolicy>
+            </TableView>
+        </VBox>
+
+        <VBox spacing='6'>
+            <Label text='Total de itens em estoque por categoria' style='-fx-font-size: 15px; -fx-font-weight: bold;'/>
+            <TableView fx:id='tblCategoria' prefHeight='160'>
+                <columns>
+                    <TableColumn fx:id='colCatNome' text='Categoria' prefWidth='260'/>
+                    <TableColumn fx:id='colCatTotal' text='Quantidade total' prefWidth='140'/>
+                </columns>
+                <columnResizePolicy>
+                    <TableView fx:constant='CONSTRAINED_RESIZE_POLICY'/>
+                </columnResizePolicy>
+            </TableView>
+        </VBox>
+    </VBox>
+</ScrollPane>
